@@ -1,0 +1,4 @@
+SALT="any-text-for-local-use"
+# Without these two lines, the local version uses Workers AI and spends its daily allowance.
+MODEL_URL="http://localhost:11434/v1/chat/completions"
+MODEL_NAME="qwen3.5:9b-q4_K_M"

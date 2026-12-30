@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "countersign",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "countersign.agespinoza.com", "custom_domain": true }],
+  // Cloudflare serves the page by itself. Only the API runs code.
+  "assets": { "directory": "web", "run_worker_first": ["/api/*"] },
+  "ai": { "binding": "AI", "remote": true },
+  "durable_objects": {
+    "bindings": [
+      { "name": "DESKS", "class_name": "Desk" },
+      { "name": "LIMITS", "class_name": "DailyLimit" },
+    ],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Desk", "DailyLimit"] }],
+  // MODEL_URL is only for local use: empty means Workers AI.
+  // Requests to the AI per day. The visitor's address is stored only as a salted hash.
+  "vars": { "MODEL_URL": "", "MODEL_NAME": "@cf/openai/gpt-oss-20b", "PER_VISITOR": 8, "PER_SITE": 30 },
+  "secrets": { "required": ["SALT"] },
+  "observability": { "enabled": true },
+}

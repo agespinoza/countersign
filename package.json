@@ -1,0 +1,27 @@
+{
+  "name": "countersign",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An AI agent that proposes changes and cannot make them: a person signs first.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "types": "wrangler types --strict-vars false",
+    "check": "tsc && prettier --check .",
+    "test": "vitest run",
+    "evals": "tsx evals/run.ts"
+  },
+  "dependencies": {
+    "hono": "^5.0.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "@types/node": "^26.6.12",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.172.1"
+  }
+}

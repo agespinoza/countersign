@@ -1,0 +1,4 @@
+/*
+  Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+  Referrer-Policy: same-origin
+  X-Content-Type-Options: nosniff

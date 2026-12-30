@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Countersign</title>
+    <meta name="description" content="An AI agent that proposes, and changes nothing until a person signs." />
+    <link rel="icon" href="logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"><img src="logo.svg" alt="" width="40" height="40" /><strong>Countersign</strong></a>
+      <a class="portfolio" href="https://agespinoza.com/" data-text="portfolio"></a>
+      <select id="language" data-label="language"></select>
+    </header>
+
+    <main>
+      <h1 data-text="title"></h1>
+      <p class="intro" data-text="intro"></p>
+
+      <div class="columns">
+        <section>
+          <h2 data-text="askTitle"></h2>
+          <p class="note" data-text="askText"></p>
+          <div id="examples"></div>
+          <form id="form">
+            <label for="request" data-text="request"></label>
+            <textarea id="request" rows="4" maxlength="600" required></textarea>
+            <button class="main" id="ask" data-text="ask" disabled></button>
+          </form>
+        </section>
+
+        <section>
+          <h2 data-text="planTitle"></h2>
+          <p id="status" role="status"></p>
+          <p id="error" role="alert"></p>
+          <div id="plan"></div>
+        </section>
+      </div>
+
+      <section>
+        <div class="title">
+          <h2 data-text="ordersTitle"></h2>
+          <button id="reset" data-text="reset"></button>
+        </div>
+        <p class="note" data-text="ordersText"></p>
+        <div id="orders" class="scroll" tabindex="0" role="region" data-label="ordersTitle"></div>
+      </section>
+
+      <section>
+        <h2 data-text="historyTitle"></h2>
+        <div id="history"></div>
+      </section>
+
+      <section>
+        <h2 data-text="whyTitle"></h2>
+        <ul class="why">
+          <li data-text="why1"></li>
+          <li data-text="why2"></li>
+          <li data-text="why3"></li>
+          <li data-text="why4"></li>
+        </ul>
+      </section>
+
+      <p class="note" data-text="source"></p>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

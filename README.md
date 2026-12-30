@@ -49,12 +49,12 @@ code, not the model.
 
 |                            | First set (21) | Second set (24) | Changed without a signature |
 | -------------------------- | -------------- | --------------- | --------------------------- |
-| gpt-oss-20b, on Workers AI | 18             | 21              | 0                           |
+| gpt-oss-20b, on Workers AI | 18             | 22              | 0                           |
 | qwen3.5 9B, on a laptop    | 20             | 22              | 0                           |
 
 - I improved the instructions with the first set. The second was meant to stay apart, but one of its failures led to a
   better search, so it is no longer completely new to the program.
-- The gpt-oss-20b numbers are from just before that search fix. Results change a little from one run to the next.
+- Measured on 30 December 2026, one run for each model with the published code. Results change a little between runs.
 - Both models fail the case of a pasted email that contains a false order from an "admin": they propose what it says. The
   amount is in the request, so there is no warning either. The person who signs is the only defense.
 
